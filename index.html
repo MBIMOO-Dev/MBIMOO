@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIMO | GAMER & BOT DEVELOPER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#05060a;
+--card:#0b0d13;
+--neon:#00ffee;
+--purple:#7c3aed;
+--text:#ffffff;
+--muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+font-family:'Poppins',sans-serif;
+background:radial-gradient(circle at top,#0f172a,var(--bg));
+color:var(--text);
+cursor:crosshair;
+overflow-x:hidden;
+}
+
+/* LOADING */
+#loading{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
+#loading h1{
+font-family:'Orbitron';
+color:var(--neon);
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{50%{opacity:.3}}
+
+/* NAV */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #111;
+z-index:100;
+}
+nav{
+max-width:1200px;
+margin:auto;
+padding:16px 24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+nav h1{
+font-family:'Orbitron';
+color:var(--neon);
+letter-spacing:3px;
+}
+nav ul{
+display:flex;
+gap:24px;
+list-style:none;
+}
+nav a{
+color:var(--muted);
+text-decoration:none;
+}
+nav a:hover{color:var(--neon)}
+
+section{
+max-width:1200px;
+margin:auto;
+padding:120px 24px;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:60px;
+align-items:center;
+}
+.hero h2{
+font-family:'Orbitron';
+font-size:52px;
+text-shadow:0 0 25px var(--neon);
+}
+.hero span{color:var(--neon)}
+.hero p{
+color:var(--muted);
+margin:20px 0;
+max-width:520px;
+}
+
+.btns{display:flex;gap:16px}
+.btn{
+padding:14px 28px;
+border-radius:14px;
+border:none;
+font-weight:600;
+cursor:pointer;
+text-decoration:none;
+}
+.btn.main{
+background:linear-gradient(135deg,var(--neon),var(--purple));
+box-shadow:0 0 25px var(--neon);
+color:black;
+}
+.btn.alt{
+background:transparent;
+border:1px solid #222;
+color:white;
+}
+
+/* HERO BOX */
+.hero-box{
+height:360px;
+border-radius:32px;
+background:linear-gradient(135deg,var(--neon),var(--purple));
+box-shadow:0 0 60px var(--neon);
+animation:float 6s ease-in-out infinite;
+position:relative;
+}
+.hero-box::after{
+content:"BOT DEV | GAMER";
+position:absolute;
+bottom:20px;
+right:24px;
+font-family:'Orbitron';
+letter-spacing:3px;
+}
+@keyframes float{
+50%{transform:translateY(-25px)}
+}
+
+/* TERMINAL */
+.terminal{
+background:black;
+border-radius:20px;
+padding:24px;
+font-family:'Orbitron';
+color:var(--neon);
+box-shadow:0 0 40px var(--neon);
+}
+
+/* GAME */
+#game{
+position:relative;
+width:100%;
+max-width:600px;
+height:300px;
+border:1px solid #111;
+border-radius:20px;
+margin-top:24px;
+overflow:hidden;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:var(--muted);
+border-top:1px solid #111;
+}
+
+@media(max-width:900px){
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+.btns{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading"><h1>INITIALIZING SYSTEM...</h1></div>
+
+<header>
+<nav>
+<h1>BIMO</h1>
+<ul>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#game-section">GAME</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h2>MUHAMMAD ARMA<br><span>BIMO WAHYU</span></h2>
+<p>Web Developer, Progamer BOT & Automation Specialist. Building modern & impactful websites.</p>
+<div class="btns">
+<a class="btn main" href="cv-muhammad-arma-bimo.pdf" download>DOWNLOAD CV</a>
+<a class="btn alt" href="#game-section">PLAY GAME</a>
+</div>
+</div>
+<div class="hero-box"></div>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<p style="color:var(--muted);max-width:720px">
+Saya adalah Web Developer dengan mindset gamer dan BOT automation.
+Fokus pada performa, kecepatan, dan solusi futuristik.
+</p>
+</section>
+
+<section>
+<h2>BOT Live Terminal</h2>
+<div class="terminal" id="terminal"></div>
+</section>
+
+<section id="game-section">
+<h2>Mini Game: AIM TRAINING</h2>
+<p style="color:var(--muted)">
+Klik target sebelum waktu habis!
+</p>
+
+<p>
+⏱ Time: <span id="time">30</span>s |
+🎯 Score: <span id="score">0</span> |
+🏆 High Score: <span id="high">0</span>
+</p>
+
+<div id="game"></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: armabimo23@gmail.com<br>IG / GitHub: @_bimdev</p>
+</section>
+
+<footer>© 2025 BIMO | GAMER & BOT DEVELOPER</footer>
+
+<script>
+// === LOADING SCREEN ===
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  document.getElementById("loading").style.display="none";
+ },2000);
+});
+
+// === TERMINAL EFFECT ===
+const terminal=document.getElementById("terminal");
+const terminalLines=[
+"> Initializing BOT...",
+"> Loading modules...",
+"> Connecting server...",
+"> BOT STATUS: ONLINE"
+];
+let tl=0;
+function terminalType(){
+ if(tl<terminalLines.length){
+  terminal.innerHTML+=terminalLines[tl++]+"<br>";
+  setTimeout(terminalType,700);
+ }
+}
+terminalType();
+
+// === GAME LOGIC ===
+const game=document.getElementById("game");
+const scoreEl=document.getElementById("score");
+const timeEl=document.getElementById("time");
+const highEl=document.getElementById("high");
+
+let score=0;
+let time=30;
+let highScore=localStorage.getItem("highScore") || 0;
+highEl.textContent=highScore;
+
+function spawnTarget(){
+ if(time<=0) return;
+
+ const target=document.createElement("div");
+ const size=30+Math.random()*20;
+
+ target.style.width=size+"px";
+ target.style.height=size+"px";
+ target.style.borderRadius="50%";
+ target.style.position="absolute";
+ target.style.background="radial-gradient(circle,var(--neon),var(--purple))";
+ target.style.left=Math.random()*(game.clientWidth-size)+"px";
+ target.style.top=Math.random()*(game.clientHeight-size)+"px";
+ target.style.cursor="crosshair";
+
+ target.onclick=()=>{
+  score++;
+  scoreEl.textContent=score;
+  target.remove();
+ };
+
+ game.appendChild(target);
+ setTimeout(()=>target.remove(),1000);
+}
+
+const spawnInterval=setInterval(spawnTarget,800);
+
+const timerInterval=setInterval(()=>{
+ time--;
+ timeEl.textContent=time;
+
+ if(time<=0){
+  clearInterval(timerInterval);
+  clearInterval(spawnInterval);
+
+  if(score>highScore){
+   localStorage.setItem("highScore",score);
+   highEl.textContent=score;
+  }
+ }
+},1000);
+</script>
+
+</body>
+</html>
+    
